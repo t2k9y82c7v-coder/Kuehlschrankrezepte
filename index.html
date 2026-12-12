@@ -3,133 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spaghetti aglio e olio</title>
-<meta name="description" content="Spaghetti mit Knoblauch, Olivenöl und Chili. Fertig in 20 Minuten.">
-
-<!-- Rezeptdaten für Bring! (und Suchmaschinen). Hier werden Zutaten und Schritte gepflegt. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Recipe",
-  "name": "Spaghetti aglio e olio",
-  "description": "Spaghetti mit Knoblauch, Olivenöl und Chili.",
-  "image": ["fotos/spaghetti-aglio-e-olio.jpg"],
-  "recipeYield": "2",
-  "prepTime": "PT5M",
-  "cookTime": "PT15M",
-  "totalTime": "PT20M",
-  "recipeIngredient": [
-    "200 g Spaghetti",
-    "4 Knoblauchzehen",
-    "6 EL Olivenöl",
-    "1 Chilischote",
-    "1 Bund Petersilie",
-    "Salz"
-  ],
-  "recipeInstructions": [
-    { "@type": "HowToStep", "text": "Spaghetti in reichlich Salzwasser nach Packungsangabe bissfest kochen. Eine Tasse Nudelwasser aufheben." },
-    { "@type": "HowToStep", "text": "Knoblauch in dünne Scheiben schneiden, Chili fein hacken, Petersilie hacken." },
-    { "@type": "HowToStep", "text": "Olivenöl in einer großen Pfanne bei mittlerer Hitze erwärmen. Knoblauch und Chili 2 Minuten darin schwenken, bis der Knoblauch goldgelb ist." },
-    { "@type": "HowToStep", "text": "Spaghetti mit einem Schuss Nudelwasser in die Pfanne geben, alles gut vermengen. Mit Salz abschmecken und die Petersilie unterheben." }
-  ]
-}
-</script>
-
+<title>Kühlschrank-Rezepte</title>
+<meta name="description" content="Alle Rezepte vom Kühlschrank auf einen Blick.">
 <style>
-  :root {
-    --enamel: #e9f0ee;
-    --ink: #172529;
-    --basil: #276a4d;
-    --magnet: #f2c230;
-    --slip: #ffffff;
-    --line: #c9d6d2;
-  }
+  :root { --enamel:#e9f0ee; --ink:#172529; --basil:#276a4d; --magnet:#f2c230; --slip:#fff; --line:#c9d6d2; --muted:#43585d; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--enamel);
-    color: var(--ink);
-    font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 34rem; margin: 0 auto; padding: 0 0 3rem; }
-
-  .photo {
-    aspect-ratio: 4 / 3;
-    background: var(--line);
-    display: block;
-    width: 100%;
-    object-fit: cover;
-  }
-  header { padding: 1.25rem 1.25rem 0.5rem; }
-  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; font-weight: 800; letter-spacing: -0.01em; }
-  .meta { margin: 0; color: #43585d; }
-
-  section { padding: 0 1.25rem; margin-top: 1.5rem; }
-  h2 { font-size: 1.15rem; margin: 0 0 0.75rem; font-weight: 700; }
-
-  /* Zutaten als Einkaufszettel */
-  .slip {
-    background: var(--slip);
-    border-radius: 6px;
-    border-top: 6px solid var(--magnet);
-    padding: 1rem 1.25rem 1.25rem;
-    box-shadow: 0 1px 0 var(--line);
-  }
-  .slip ul { list-style: none; margin: 0 0 1.25rem; padding: 0; }
-  .slip li { padding: 0.45rem 0; border-bottom: 1px dashed var(--line); }
-  .slip li:last-child { border-bottom: 0; }
-
-  /* Bring!-Button-Bereich */
-  #bring-slot { min-height: 3rem; }
-
-  ol { margin: 0; padding-left: 1.4rem; }
-  ol li { margin-bottom: 0.9rem; padding-left: 0.25rem; }
-  ol li::marker { color: var(--basil); font-weight: 700; }
-
-  a:focus-visible { outline: 3px solid var(--basil); outline-offset: 3px; }
+  body { margin:0; background:var(--enamel); color:var(--ink); font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:60rem; margin:0 auto; padding:1.5rem 1rem 3rem; }
+  header { padding:0 .25rem 1rem; }
+  h1 { font-size:2rem; line-height:1.15; margin:0 0 .25rem; font-weight:800; letter-spacing:-.01em; }
+  .meta { margin:0; color:var(--muted); }
+  .tools { display:flex; gap:.75rem; flex-wrap:wrap; margin:1rem 0 1.25rem; }
+  .tools input { flex:1 1 12rem; font:inherit; padding:.6rem .9rem; border:1px solid var(--line); border-radius:8px; background:var(--slip); color:var(--ink); }
+  .tools button { font:inherit; font-weight:700; padding:.6rem 1.1rem; border:0; border-radius:8px; background:var(--magnet); color:var(--ink); cursor:pointer; }
+  .tools button:disabled { opacity:.5; cursor:default; }
+  .grid { list-style:none; margin:0; padding:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(10.5rem, 1fr)); }
+  .grid a { display:block; height:100%; background:var(--slip); border-radius:8px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 1px 0 var(--line); border-bottom:5px solid var(--magnet); }
+  .grid a:hover .name { color:var(--basil); }
+  .grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--line); }
+  .grid .text { padding:.6rem .8rem .75rem; }
+  .grid .name { font-weight:700; line-height:1.25; }
+  .grid .yield { font-size:.85rem; color:var(--muted); }
+  .status { color:var(--muted); padding:.5rem .25rem; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--basil); outline-offset:3px; }
 </style>
 </head>
 <body>
 <main>
-  <img class="photo" src="fotos/spaghetti-aglio-e-olio.jpg" alt="Teller Spaghetti aglio e olio" onerror="this.removeAttribute('src')">
-
   <header>
-    <h1>Spaghetti aglio e olio</h1>
-    <p class="meta">20 Minuten · für 2 Personen</p>
+    <h1>Was essen wir heute?</h1>
+    <p class="meta" id="count">Rezepte werden geladen …</p>
   </header>
 
-  <section>
-    <h2>Zutaten</h2>
-    <div class="slip">
-      <ul>
-        <li>200 g Spaghetti</li>
-        <li>4 Knoblauchzehen</li>
-        <li>6 EL Olivenöl</li>
-        <li>1 Chilischote</li>
-        <li>1 Bund Petersilie</li>
-        <li>Salz</li>
-      </ul>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Rezept suchen …" aria-label="Rezept suchen">
+    <button id="random" type="button" disabled>Überrasch mich</button>
+  </div>
 
-      <!-- Bring!-Import: Das Script ersetzt diesen Bereich durch den Button, sobald die Seite öffentlich erreichbar ist. -->
-      <div id="bring-slot">
-        <script async src="//platform.getbring.com/widgets/import.js"></script>
-        <div data-bring-import data-bring-language="de" style="display:none">
-          <a href="https://www.getbring.com">Bring! Einkaufsliste App für iPhone und Android</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Zubereitung</h2>
-    <ol>
-      <li>Spaghetti in reichlich Salzwasser nach Packungsangabe bissfest kochen. Eine Tasse Nudelwasser aufheben.</li>
-      <li>Knoblauch in dünne Scheiben schneiden, Chili fein hacken, Petersilie hacken.</li>
-      <li>Olivenöl in einer großen Pfanne bei mittlerer Hitze erwärmen. Knoblauch und Chili 2 Minuten darin schwenken, bis der Knoblauch goldgelb ist.</li>
-      <li>Spaghetti mit einem Schuss Nudelwasser in die Pfanne geben, alles gut vermengen. Mit Salz abschmecken und die Petersilie unterheben.</li>
-    </ol>
-  </section>
+  <ul class="grid" id="grid"></ul>
+  <p class="status" id="status" hidden></p>
 </main>
+
+<script>
+// Diese Seite findet alle Rezeptseiten im Repository selbst.
+// Neue Gerichte erscheinen automatisch, sobald ihre .html-Datei hochgeladen ist.
+(function () {
+  var OWNER = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 't2k9y82c7v-coder';
+  var REPO = location.pathname.split('/').filter(Boolean)[0] || 'Kuehlschrankrezepte';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents';
+  var CACHE_KEY = 'kuehlschrank-rezepte-v1';
+
+  var grid = document.getElementById('grid');
+  var count = document.getElementById('count');
+  var status = document.getElementById('status');
+  var search = document.getElementById('search');
+  var randomBtn = document.getElementById('random');
+  var recipes = [];
+
+  function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || null; } catch (e) { return null; } }
+  function writeCache(list) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(list)); } catch (e) {} }
+
+  function yieldText(y) {
+    if (!y) return '';
+    y = Array.isArray(y) ? y[0] : y;
+    y = String(y).trim();
+    return /^\d+$/.test(y) ? (y === '1' ? '1 Portion' : y + ' Portionen') : y;
+  }
+
+  function render() {
+    var q = search.value.trim().toLowerCase();
+    var shown = recipes.filter(function (r) { return !q || r.name.toLowerCase().indexOf(q) !== -1; });
+    grid.innerHTML = '';
+    shown.forEach(function (r) {
+      var li = document.createElement('li');
+      var a = document.createElement('a'); a.href = r.file;
+      var img = document.createElement('img'); img.src = r.image; img.alt = ''; img.loading = 'lazy';
+      img.onerror = function () { img.removeAttribute('src'); };
+      var t = document.createElement('div'); t.className = 'text';
+      var n = document.createElement('div'); n.className = 'name'; n.textContent = r.name;
+      var y = document.createElement('div'); y.className = 'yield'; y.textContent = yieldText(r.yield);
+      t.appendChild(n); t.appendChild(y); a.appendChild(img); a.appendChild(t); li.appendChild(a); grid.appendChild(li);
+    });
+    count.textContent = recipes.length === 1 ? '1 Rezept' : recipes.length + ' Rezepte';
+    status.hidden = shown.length > 0 || !recipes.length;
+    if (!shown.length && recipes.length) status.textContent = 'Kein Rezept passt zu „' + search.value + '“.';
+    randomBtn.disabled = !recipes.length;
+  }
+
+  function setRecipes(list) {
+    recipes = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'de'); });
+    render();
+  }
+
+  function readRecipe(file) {
+    return fetch(file, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) return null;
+      return res.text().then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var blocks = doc.querySelectorAll('script[type="application/ld+json"]');
+        for (var i = 0; i < blocks.length; i++) {
+          try {
+            var d = JSON.parse(blocks[i].textContent);
+            var items = Array.isArray(d) ? d : (d['@graph'] || [d]);
+            for (var j = 0; j < items.length; j++) {
+              var it = items[j];
+              var type = [].concat(it['@type'] || []);
+              if (type.indexOf('Recipe') === -1) continue;
+              var image = [].concat(it.image || [])[0];
+              if (image && typeof image === 'object') image = image.url;
+              return { file: file, name: it.name || file, image: image || '', yield: it.recipeYield || '' };
+            }
+          } catch (e) {}
+        }
+        return null;
+      });
+    }).catch(function () { return null; });
+  }
+
+  function load() {
+    var cached = readCache();
+    if (cached && cached.length) setRecipes(cached);
+
+    fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (res) { if (!res.ok) throw new Error('GitHub ' + res.status); return res.json(); })
+      .then(function (files) {
+        var pages = files.filter(function (f) {
+          return f.type === 'file' && /\.html$/i.test(f.name) && f.name.toLowerCase() !== 'index.html';
+        }).map(function (f) { return f.name; });
+        return Promise.all(pages.map(readRecipe));
+      })
+      .then(function (list) {
+        list = list.filter(Boolean);
+        writeCache(list);
+        setRecipes(list);
+      })
+      .catch(function () {
+        if (!recipes.length) {
+          count.textContent = '';
+          status.hidden = false;
+          status.textContent = 'Die Rezeptliste konnte gerade nicht geladen werden. Bitte später noch einmal versuchen.';
+        }
+      });
+  }
+
+  search.addEventListener('input', render);
+  randomBtn.addEventListener('click', function () {
+    if (!recipes.length) return;
+    location.href = recipes[Math.floor(Math.random() * recipes.length)].file;
+  });
+
+  load();
+})();
+</script>
 </body>
 </html>
